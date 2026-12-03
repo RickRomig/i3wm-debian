@@ -7,8 +7,8 @@
 # Author       : Copyright © 2025, Richard B. Romig, Mosfanet
 # Email        : rick.romig@gmail.com | rick.romig@mymetronet.com
 # Created      : 10 Apr 2025
-# Updated      : 01 Nov 2026
-# Version      : 2.11.26305
+# Updated      : 03 Nov 2026
+# Version      : 2.12.26337
 # Comments     : Run this script after install.sh and before configs.sh
 # TODO (Rick)  :
 # License      : GNU General Public License, version 2.0
@@ -34,7 +34,6 @@ cleanup() {
 }
 
 install_NerdFonts() {
-	local -r font_dir="$1"
 	local -r font_repo="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0"
 	local -r fonts=(
 		"FiraCode"
@@ -60,7 +59,6 @@ install_NerdFonts() {
 }
 
 install_SymbolNerdFonts() {
-	local -r font_dir="$1"
 	cp -v ~/Downloads/configs/local/nerdfonts/*.ttf "$font_dir/"
 	printf "Symbols Nerd Fonts installed.\n"
 	return 0
@@ -73,8 +71,8 @@ main() {
 	TMP_DIR=$(mktemp -d) || { printf "\e[91mERROR:\e[0m: Failed to create temporary directory." >&2; exit 1; }
 	trap cleanup EXIT
 	print_logo
-	install_NerdFonts "$font_dir"
-	install_SymbolNerdFonts "$font_dir"
+	install_NerdFonts
+	install_SymbolNerdFonts
 	fc-cache
 	over_line "$script $version"
 	printf "Run \e[93mconfigs.sh\e[0m to setup configuration files and complete the installation.\n"
