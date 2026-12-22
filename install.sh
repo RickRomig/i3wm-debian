@@ -7,8 +7,8 @@
 # Author       : Copyright © 2025, Richard B. Romig, Mosfanet
 # Email        : rick.romig@gmail.com | rick.romig@mymetronet.com
 # Created      : 10 Apr 2025
-# Updated      : 02 Nov 2026
-# Version      : 3.2.26306
+# Updated      : 22 Dec 2026
+# Version      : 3.3.26356
 # Comments     : Run this script first.
 #              : Supports Debian 13 (Trixie) and Devuan 6 (Excalibur)
 # TODO (Rick)  :
@@ -224,14 +224,17 @@ enable_services() {
 
 main() {
 	local -r script="${0##*/}"
-	local -r version="3.0.26304"
+	local -r version="3.3.26356"
 	local confirm
 	local re="^[Yy]$"
 	clear
 	print_logo
 	printf "This script will install i3wm, configuration files, and scripts on your Debian system.\n"
 	read -rp "Do you want to continue (y/n) " confirm
-	[[ ! $confirm =~ $re ]] && { printf "Installation canceled.\n" >&2; exit; }
+	[[ ! $confirm =~ $re ]] && {
+		printf "Installation canceled.\n" >&2
+		exit 1
+	}
 	pre_install
 	initial_setup
 	install_by_category
