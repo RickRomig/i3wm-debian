@@ -7,8 +7,8 @@
 # Author       : Copyright © 2025, Richard B. Romig, Mosfanet
 # Email        : rick.romig@gmail.com | rick.romig@mymetronet.com
 # Created      : 10 Apr 2025
-# Updated      : 03 Nov 2026
-# Version      : 2.12.26337
+# Updated      : 21 Dec 2026
+# Version      : 2.13.26355
 # Comments     : Run this script after install.sh and before configs.sh
 # TODO (Rick)  :
 # License      : GNU General Public License, version 2.0
@@ -66,9 +66,12 @@ install_SymbolNerdFonts() {
 
 main() {
 	local -r script="${0##*/}"
-	local -r version="2.11.26305"
+	local -r version="2.13.26355"
 	local -r font_dir=~/.local/share/fonts
-	TMP_DIR=$(mktemp -d) || { printf "\e[91mERROR:\e[0m: Failed to create temporary directory." >&2; exit 1; }
+	TMP_DIR=$(mktemp -d) || {
+		printf "\e[91mERROR:\e[0m: Failed to create temporary directory." >&2
+		exit 1
+	}
 	trap cleanup EXIT
 	print_logo
 	install_NerdFonts
