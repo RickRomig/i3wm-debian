@@ -7,8 +7,8 @@
 # Author       : Copyright © 2025, Richard B. Romig, Mosfanet
 # Email        : rick.romig@gmail.com | rick.romig@mymetronet.com
 # Created      : 10 Apr 2025
-# Updated      : 02 Nov 2026
-# Version      : 3.2.26306
+# Updated      : 21 Dec 2026
+# Version      : 3.3.26355
 # Comments     : Run this script first.
 #              : Supports Debian 13 (Trixie) and Devuan 6 (Excalibur)
 # TODO (Rick)  :
@@ -132,7 +132,8 @@ pre_install() {
 	local distro
 	distro="$(/usr/bin/lsb_release --codename --short 2>/dev/null)"
 	if [[ "$distro" != "excalibur" && "$distro" != "trixie" ]]; then
-		printf "\e[91m%s is not supported.\e[0m\nInstalls i3wm on Debian 13 or Devuan 6 only.\n" "${distro^}" >&2
+		printf "\e[91m%s is not supported.\e[0m\n" "${distro^}" >&2
+		printf "Installs i3wm on Debian 13 or Devuan 6 only.\n" >&2
 		exit 1
 	fi
 	vm_spice_install
@@ -224,14 +225,17 @@ enable_services() {
 
 main() {
 	local -r script="${0##*/}"
-	local -r version="3.0.26304"
+	local -r version="3.3.26355"
 	local confirm
 	local re="^[Yy]$"
 	clear
 	print_logo
 	printf "This script will install i3wm, configuration files, and scripts on your Debian system.\n"
 	read -rp "Do you want to continue (y/n) " confirm
-	[[ ! $confirm =~ $re ]] && { printf "Installation canceled.\n" >&2; exit; }
+	[[ ! $confirm =~ $re ]] && {
+		printf "Installation canceled.\n" >&2
+		exit 1
+	}
 	pre_install
 	initial_setup
 	install_by_category
