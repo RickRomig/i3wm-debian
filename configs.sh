@@ -7,8 +7,8 @@
 # Author       : Copyright © 2025 Richard B. Romig, Mosfanet
 # Email        : rick.romig@gmail | rick.romig@mymetronet.net
 # Created      : 27 Apr 2025
-# Updated      : 02 Nov 2026
-# Version      : 3.3.26306
+# Updated      : 21 Dec 2026
+# Version      : 3.4.26355
 # Comments     : Run after nerfonts.sh
 #              : Configures polybar and completes i3 installation.
 # TODO (Rick)  :
@@ -127,7 +127,7 @@ set_reserved_space() {
 	blk_cnt=$(awk '/Block count/ {print $NF}' <(sudo /usr/sbin/tune2fs -l "$root_part"))
 	res_pct="$(bc <<< "${rbc} * 100 / ${blk_cnt}")"
 	printf "e[93mSetting reserved space on root & home partitions...\e[0m\n"
-	[[ "$res_pct" -ne 5 ]] && sudo /usr/sbin/tune2fs -m 2 "$root_part"
+	(( res_pct != 5)) && sudo /usr/sbin/tune2fs -m 5 "$root_part"
 	[[ "$home_part" ]] && sudo /usr/sbin/tune2fs -m 0 "$home_part"
 	[[ "$data_part" ]] && sudo /usr/sbin/tune2fs -m 0 "$data_part"
 	printf "Partition reserve space set.\n"
@@ -161,24 +161,26 @@ configure_polybar() {
 	eth_int=$(awk -F/ '{print $NF}' < <(find /sys/class/net -name "e*"))
 	wifi_int=$(awk -F/ '{print $NF}' < <(find /sys/class/net -name "w*"))
 	bat_name=$(awk -F/ '{print $NF}' < <(find /sys/class/power_supply -name "BAT*"))
-	# Remove list of device names when known to work
-	[[ "$eth_int" ]] && printf "Ethernet: %s\n" "$eth_int" || printf "No ethernet interface detected.\n"
-	[[ "$wifi_int" ]] && printf "Wireless: %s\n" "$wifi_int" || printf "No wireless interface detected.\n"
-	[[ "$bat_name" ]] && printf "Battery:  %s\n" "$bat_name" || printf " No battery detected.\n"
 	# Insert device names into modules
 	if [[ "$eth_int" ]]; then
+		printf "Ethernet: %s\n" "$eth_int"
 		sed -i "s/eth0/$eth_int/" "$polybar_dir/$conf"
 	else
+		printf "No ethernet interface detected.\n"
 		sed -i '/^modules-left/s/ eth//' "$polybar_dir/$conf"
 	fi
 	if [[ "$wifi_int" ]]; then
+		printf "Wireless: %s\n" "$wifi_int"
 		sed -i "s/wlan0/$wifi_int/" "$polybar_dir/$conf"
 	else
+		printf "No wireless interface detected.\n"
 		sed -i '/^modules-left/s/ wlan//' "$polybar_dir/$conf"
 	fi
 	if [[ "$bat_name" ]]; then
+		printf "Battery:  %s\n" "$bat_name"
 		sed -i "s/BAT0/$bat_name/" "$polybar_dir/$conf"
 	else
+		printf " No battery detected.\n"
 		sed -i '/^modules-right/s/ battery//' "$polybar_dir/$conf"
 	fi
 	printf "polybar-i3 confgured.\n"
@@ -187,7 +189,7 @@ configure_polybar() {
 
 main() {
 	local -r script="${0##*/}"
-	local -r version="3.3.26304"
+	local -r version="3.4.26355"
 	print_logo
 	link_dotfiles
 	link_configs
